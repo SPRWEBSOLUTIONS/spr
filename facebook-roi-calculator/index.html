@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Ads ROI Calculator - Budget Optimizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+                    <path d="M16.5 12.5h-2.5v7h-3v-7h-2v-2.5h2v-1.5c0-2.2 1-3.5 3.5-3.5h2v2.5h-1.5c-.8 0-1 .3-1 1v1.5h2.5l-.5 2.5z" fill="white"/>
+                </svg>
+                <h1>Facebook Ads ROI Calculator</h1>
+            </div>
+            <p class="subtitle">Calculate your Return on Investment and get smart budget recommendations</p>
+        </header>
+
+        <main>
+            <div class="calculator-grid">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <h2><span class="icon">📊</span> Enter Your Ad Metrics</h2>
+                    
+                    <div class="input-group">
+                        <label for="adSpend">
+                            Total Ad Spend ($)
+                            <span class="tooltip" data-tip="Total amount spent on Facebook Ads">?</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="prefix">$</span>
+                            <input type="number" id="adSpend" placeholder="e.g. 1000" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="revenue">
+                            Revenue Generated ($)
+                            <span class="tooltip" data-tip="Total revenue from Facebook Ad campaigns">?</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="prefix">$</span>
+                            <input type="number" id="revenue" placeholder="e.g. 5000" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="conversions">
+                            Total Conversions
+                            <span class="tooltip" data-tip="Number of sales, leads, or desired actions">?</span>
+                        </label>
+                        <input type="number" id="conversions" placeholder="e.g. 50" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="clicks">
+                            Total Clicks
+                            <span class="tooltip" data-tip="Total number of ad clicks">?</span>
+                        </label>
+                        <input type="number" id="clicks" placeholder="e.g. 2000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="impressions">
+                            Total Impressions
+                            <span class="tooltip" data-tip="Total number of times ads were shown">?</span>
+                        </label>
+                        <input type="number" id="impressions" placeholder="e.g. 50000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="targetROI">
+                            Target ROI (%)
+                            <span class="tooltip" data-tip="Your desired return on investment percentage">?</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="targetROI" placeholder="e.g. 200" min="0" value="200">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+
+                    <button id="calculateBtn" class="btn-calculate">
+                        <span>🚀</span> Calculate ROI & Get Recommendation
+                    </button>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section" id="resultsSection">
+                    <h2><span class="icon">📈</span> Results & Recommendation</h2>
+
+                    <div class="results-placeholder" id="placeholder">
+                        <div class="placeholder-icon">💡</div>
+                        <p>Enter your ad metrics and click calculate to see your ROI analysis and budget recommendation.</p>
+                    </div>
+
+                    <div class="results-content" id="resultsContent" style="display: none;">
+                        <!-- ROI Card -->
+                        <div class="metric-card roi-card" id="roiCard">
+                            <div class="metric-label">Return on Investment (ROI)</div>
+                            <div class="metric-value" id="roiValue">0%</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" id="roiBar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics -->
+                        <div class="metrics-grid">
+                            <div class="metric-card small">
+                                <div class="metric-label">Cost Per Click (CPC)</div>
+                                <div class="metric-value" id="cpcValue">$0.00</div>
+                            </div>
+                            <div class="metric-card small">
+                                <div class="metric-label">Cost Per Conversion</div>
+                                <div class="metric-value" id="cpaValue">$0.00</div>
+                            </div>
+                            <div class="metric-card small">
+                                <div class="metric-label">Click-Through Rate (CTR)</div>
+                                <div class="metric-value" id="ctrValue">0%</div>
+                            </div>
+                            <div class="metric-card small">
+                                <div class="metric-label">Conversion Rate</div>
+                                <div class="metric-value" id="convRateValue">0%</div>
+                            </div>
+                            <div class="metric-card small">
+                                <div class="metric-label">Revenue Per Conversion</div>
+                                <div class="metric-value" id="rpcValue">$0.00</div>
+                            </div>
+                            <div class="metric-card small">
+                                <div class="metric-label">Net Profit</div>
+                                <div class="metric-value" id="profitValue">$0.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Recommendation -->
+                        <div class="recommendation-card" id="recommendationCard">
+                            <h3>💰 Budget Recommendation</h3>
+                            <div class="recommendation-badge" id="recommendationBadge">
+                                <!-- Filled by JS -->
+                            </div>
+                            <div class="recommendation-text" id="recommendationText">
+                                <!-- Filled by JS -->
+                            </div>
+                            <div class="recommendation-details" id="recommendationDetails">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Suggested Budget -->
+                        <div class="suggested-budget" id="suggestedBudget">
+                            <h3>📋 Budget Action Plan</h3>
+                            <div class="budget-breakdown" id="budgetBreakdown">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built for smart Facebook Ads budget decisions | Data-driven recommendations</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

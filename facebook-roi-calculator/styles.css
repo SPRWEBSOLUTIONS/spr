@@ -1,0 +1,459 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1877F2;
+    --primary-dark: #1565c0;
+    --success: #00c853;
+    --success-bg: #e8f5e9;
+    --warning: #ff9800;
+    --warning-bg: #fff3e0;
+    --danger: #f44336;
+    --danger-bg: #ffebee;
+    --neutral: #607d8b;
+    --neutral-bg: #eceff1;
+    --bg: #f0f2f5;
+    --card-bg: #ffffff;
+    --text: #1c1e21;
+    --text-secondary: #65676b;
+    --border: #dadde1;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --radius: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 40px 20px 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* Calculator Grid */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sections */
+.input-section, .results-section {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.input-section h2, .results-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon {
+    font-size: 1.3rem;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.tooltip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: help;
+    position: relative;
+}
+
+.tooltip:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .prefix {
+    position: absolute;
+    left: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.input-wrapper .suffix {
+    position: absolute;
+    right: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.input-wrapper input {
+    padding-left: 30px;
+}
+
+.input-wrapper input + .suffix {
+    /* For inputs with suffix */
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+input[type="number"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+}
+
+input[type="number"]::placeholder {
+    color: #bcc0c4;
+}
+
+/* Calculate Button */
+.btn-calculate {
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.btn-calculate:hover {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+}
+
+/* Results Placeholder */
+.results-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+
+.placeholder-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+/* Metric Cards */
+.roi-card {
+    background: linear-gradient(135deg, var(--primary), #4a90d9);
+    color: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.roi-card .metric-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.roi-card .metric-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.metric-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.metric-bar-fill {
+    height: 100%;
+    background: white;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.metric-card.small {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+.metric-card.small .metric-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-card.small .metric-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Recommendation Card */
+.recommendation-card {
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 2px solid var(--border);
+}
+
+.recommendation-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.recommendation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.recommendation-badge.increase {
+    background: var(--success-bg);
+    color: #2e7d32;
+}
+
+.recommendation-badge.maintain {
+    background: var(--warning-bg);
+    color: #e65100;
+}
+
+.recommendation-badge.decrease {
+    background: var(--danger-bg);
+    color: #c62828;
+}
+
+.recommendation-badge.review {
+    background: var(--neutral-bg);
+    color: var(--neutral);
+}
+
+.recommendation-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.recommendation-details {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.recommendation-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recommendation-details ul li {
+    padding: 6px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.recommendation-details ul li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Suggested Budget */
+.suggested-budget {
+    border-radius: var(--radius);
+    padding: 24px;
+    background: var(--bg);
+}
+
+.suggested-budget h3 {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.budget-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.budget-item:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 2px solid var(--border);
+}
+
+.budget-item .label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.budget-item .value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.budget-item .value.positive {
+    color: var(--success);
+}
+
+.budget-item .value.negative {
+    color: var(--danger);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.results-content {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-section, .results-section {
+        padding: 20px;
+    }
+
+    .roi-card .metric-value {
+        font-size: 2rem;
+    }
+}
